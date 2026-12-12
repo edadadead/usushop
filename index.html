@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usushop</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.5 system-ui, sans-serif;
+      color: #202124;
+      background: #f6f7f8;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 6%;
+      background: white;
+      border-bottom: 1px solid #ddd;
+    }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .header-buttons { display: flex; gap: 8px; }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      background: #176b52;
+      color: white;
+      cursor: pointer;
+      font: inherit;
+    }
+    button:hover { background: #10533f; }
+    .admin-button { background: #333; }
+    .remove-button { background: #a33; padding: 5px 9px; }
+    main { max-width: 760px; margin: 36px auto; padding: 0 18px; }
+    .card {
+      background: white;
+      border: 1px solid #e2e2e2;
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .item, .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .item + .item, .cart-row + .cart-row {
+      border-top: 1px solid #eee;
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+    label { display: block; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #bbb;
+      border-radius: 7px;
+      font: inherit;
+      margin: 5px 0 14px;
+    }
+    .notice { color: #555; font-size: .92rem; }
+    .hidden { display: none; }
+    .order { border-top: 1px solid #ddd; padding: 14px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Usushop</h1>
+    <div class="header-buttons">
+      <button id="cartButton">Cart (0)</button>
+      <button class="admin-button" id="adminButton">Admin</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Menu</h2>
+      <div class="item">
+        <span>Paper airplane — 10 CZK</span>
+        <button class="add-button" data-item="airplane">+</button>
+      </div>
+      <div class="item">
+        <span>A pen — 45 CZK</span>
+        <button class="add-button" data-item="pen">+</button>
+      </div>
+    </section>
+
+    <section class="card hidden" id="cartPanel">
+      <h2>Your cart</h2>
+      <div id="cartItems"></div>
+      <p id="cartTotal">Total: 0 CZK</p>
+
+      <form id="checkoutForm">
+        <label for="customer">Your name</label>
+        <input id="customer" required maxlength="80" placeholder="Name">
+
+        <label for="location">Delivery location</label>
+        <input id="location" required maxlength="160"
+               placeholder="Where should the admin meet you?">
+
+        <p class="notice">Pay cash when your order is delivered.</p>
+        <button type="submit">Place order</button>
+      </form>
+    </section>
+
+    <section class="card hidden" id="adminPanel">
+      <h2>Orders on this browser</h2>
+      <p class="notice">This list refreshes every 15 seconds.</p>
+      <div id="ordersList"></div>
+    </section>
+  </main>
+
+  <script>
+    // Demo only: this key is visible in the page source.
+    // It is not suitable for protecting a real admin area.
+    const ADMIN_KEY = "adm1n_ubs";
+    const storageKey = "stalk_tabodi";
+
+    const products = {
+      airplane: { name: "Paper airplane", price: 10 },
+      pen: { name: "A pen", price: 45 }
+    };
+
+    const cart = { airplane: 0, pen: 0 };
+    const cartButton = document.querySelector("#cartButton");
+    const cartPanel = document.querySelector("#cartPanel");
+    const cartItems = document.querySelector("#cartItems");
+    const cartTotal = document.querySelector("#cartTotal");
+    const adminPanel = document.querySelector("#adminPanel");
+    const ordersList = document.querySelector("#ordersList");
+
+    function getOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(storageKey) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function renderCart() {
+      cartItems.replaceChildren();
+      let count = 0;
+      let total = 0;
+
+      for (const [key, quantity] of Object.entries(cart)) {
+        if (!quantity) continue;
+
+        const product = products[key];
+        count += quantity;
+        total += quantity * product.price;
+
+        const row = document.createElement("div");
+        row.className = "cart-row";
+
+        const description = document.createElement("span");
+        description.textContent =
+          `${product.name} × ${quantity} — ${quantity * product.price} CZK`;
+
+        const remove = document.createElement("button");
+        remove.className = "remove-button";
+        remove.textContent = "−";
+        remove.setAttribute("aria-label", `Remove one ${product.name}`);
+        remove.addEventListener("click", () => {
+          cart[key] = Math.max(0, cart[key] - 1);
+          renderCart();
+        });
+
+        row.append(description, remove);
+        cartItems.appendChild(row);
+      }
+
+      if (count === 0) {
+        cartItems.textContent = "Your cart is empty.";
+      }
+
+      cartButton.textContent = `Cart (${count})`;
+      cartTotal.textContent = `Total: ${total} CZK`;
+    }
+
+    function renderOrders() {
+      const orders = getOrders();
+      ordersList.replaceChildren();
+
+      if (!orders.length) {
+        ordersList.textContent = "No orders yet.";
+        return;
+      }
+
+      orders.slice().reverse().forEach(order => {
+        const entry = document.createElement("div");
+        entry.className = "order";
+        entry.textContent =
+          `${order.name} — ${order.items} — ${order.total} CZK, ` +
+          `cash on delivery. Location: ${order.location} — ${order.time}`;
+        ordersList.appendChild(entry);
+      });
+    }
+
+    document.querySelectorAll(".add-button").forEach(button => {
+      button.addEventListener("click", () => {
+        cart[button.dataset.item]++;
+        renderCart();
+      });
+    });
+
+    cartButton.addEventListener("click", () => {
+      cartPanel.classList.toggle("hidden");
+      renderCart();
+    });
+
+    document.querySelector("#checkoutForm").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const quantities = Object.entries(cart).filter(([, quantity]) => quantity > 0);
+      if (!quantities.length) {
+        alert("Add at least one item to your cart.");
+        return;
+      }
+
+      const total = quantities.reduce(
+        (sum, [key, quantity]) => sum + products[key].price * quantity,
+        0
+      );
+
+      const items = quantities
+        .map(([key, quantity]) => `${products[key].name} × ${quantity}`)
+        .join(", ");
+
+      const order = {
+        name: document.querySelector("#customer").value.trim(),
+        location: document.querySelector("#location").value.trim(),
+        items,
+        total,
+        time: new Date().toLocaleString()
+      };
+
+      const orders = getOrders();
+      orders.push(order);
+      localStorage.setItem(storageKey, JSON.stringify(orders));
+
+      alert("Order placed!");
+      cart.airplane = 0;
+      cart.pen = 0;
+      event.target.reset();
+      renderCart();
+      renderOrders();
+    });
+
+    document.querySelector("#adminButton").addEventListener("click", () => {
+      const key = prompt("Enter admin key:");
+      if (key !== ADMIN_KEY) {
+        alert("Incorrect key.");
+        return;
+      }
+
+      adminPanel.classList.toggle("hidden");
+      renderOrders();
+    });
+
+    // Refresh the displayed order list every 15 seconds while the admin panel is open.
+    setInterval(() => {
+      if (!adminPanel.classList.contains("hidden")) {
+        renderOrders();
+      }
+    }, 15000);
+
+    renderCart();
+  </script>
+</body>
+</html>
