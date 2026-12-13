@@ -102,7 +102,7 @@ const server = http.createServer(async (req, res) => {
       };
 
       orders.push(order);
-      return sendJson(res, 201, { ok: true });
+      return sendJson(res, 201, { ok: true, order });
     }
 
     if (req.method === "GET" && url.pathname === "/api/orders") {
@@ -111,6 +111,27 @@ const server = http.createServer(async (req, res) => {
       }
 
       return sendJson(res, 200, orders.slice().reverse());
+    }
+
+    if (req.method === "GET" && url.pathname.startsWith("/api/orders/")) {
+      const id = decodeURIComponent(
+        url.pathname.slice("/api/orders/".length)
+      );
+      const order = orders.find(item => item.id === id);
+
+      if (!order) {
+        return sendJson(res, 404, { error: "Order not found." });
+      }
+
+      return sendJson(res, 200, {
+        id: order.id,
+        name: order.name,
+        location: order.location,
+        items: order.items,
+        total: order.total,
+        status: order.status,
+        etaAt: order.etaAt
+      });
     }
 
     if (req.method === "PATCH" && url.pathname.startsWith("/api/orders/")) {
