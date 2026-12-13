@@ -3,202 +3,508 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Usushop</title>
+  <meta name="theme-color" content="#090b12">
+  <title>USUSHOP // Loot Market</title>
+
   <style>
+    @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap");
+
+    :root {
+      --bg: #090b12;
+      --panel: #111522;
+      --panel-2: #171c2b;
+      --line: #292f43;
+      --text: #f3f5ff;
+      --muted: #939bb4;
+      --cyan: #44f5ff;
+      --pink: #ff3f9b;
+      --lime: #c8ff55;
+      --danger: #ff5574;
+      --glow: 0 0 24px #44f5ff30;
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font: 16px/1.5 system-ui, sans-serif;
-      color: #202124;
-      background: #f6f7f8;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 16% 0%, #20326750, transparent 36rem),
+        radial-gradient(ellipse at 90% 24%, #48174342, transparent 31rem),
+        linear-gradient(180deg, #0a0c14, #080a10 75%);
+      font-family: "Rajdhani", system-ui, sans-serif;
+      font-size: 18px;
     }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 6%;
-      background: white;
-      border-bottom: 1px solid #ddd;
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+      background-size: 42px 42px;
+      content: "";
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+      pointer-events: none;
     }
-    h1 { margin: 0; font-size: 1.4rem; }
-    .header-buttons { display: flex; gap: 8px; }
+
+    button, input { font: inherit; }
+
     button {
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 14px;
-      background: #176b52;
-      color: white;
+      border: 1px solid #ffffff1a;
+      border-radius: 9px;
+      padding: 10px 15px;
+      color: var(--text);
+      background: #20263a;
+      font-weight: 700;
       cursor: pointer;
-      font: inherit;
+      transition: .16s ease;
     }
-    button:hover { background: #10533f; }
-    .admin-button { background: #333; }
-    .remove-button { background: #a33; padding: 5px 9px; }
-    main { max-width: 760px; margin: 36px auto; padding: 0 18px; }
-    .card {
-      background: white;
-      border: 1px solid #e2e2e2;
-      border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 18px;
+
+    button:hover {
+      border-color: var(--cyan);
+      box-shadow: var(--glow);
+      transform: translateY(-2px);
     }
-    .item, .cart-row {
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 16px;
+      padding: 14px clamp(16px, 5vw, 70px);
+      border-bottom: 1px solid #ffffff15;
+      background: #090b12df;
+      backdrop-filter: blur(14px);
+    }
+
+    .logo {
+      color: var(--text);
+      font-family: "Orbitron", sans-serif;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--cyan); }
+
+    .top-actions { display: flex; gap: 9px; }
+
+    .cart-button {
+      border-color: #44f5ff70;
+      color: var(--cyan);
+      background: #44f5ff12;
+    }
+
+    .admin-button { color: #ff9ed0; }
+
+    main {
+      width: min(1020px, 92%);
+      margin: 36px auto 80px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 270px;
+      display: flex;
+      align-items: center;
+      padding: clamp(26px, 6vw, 58px);
+      border: 1px solid #44f5ff4a;
+      border-radius: 20px;
+      background:
+        linear-gradient(110deg, #11182b 0%, #10131eeb 58%, #25102aaf 100%);
+      box-shadow: var(--glow);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      width: 170px;
+      height: 170px;
+      border: 1px solid #44f5ff77;
+      border-radius: 50%;
+      box-shadow:
+        0 0 0 20px #44f5ff09,
+        0 0 0 42px #44f5ff07,
+        inset 0 0 40px #44f5ff16,
+        0 0 55px #44f5ff26;
+      content: "";
+      transform: translateY(-50%);
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 620px; }
+
+    .eyebrow {
+      color: var(--lime);
+      font-family: "Orbitron", sans-serif;
+      font-size: .75rem;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 {
+      font-family: "Orbitron", sans-serif;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(2rem, 7vw, 4.25rem);
+      line-height: 1.02;
+      letter-spacing: -.04em;
+    }
+
+    h1 .neon { color: var(--cyan); text-shadow: 0 0 26px #44f5ff57; }
+
+    .subtitle { margin: 0; color: #b5bdd2; font-size: 1.2rem; }
+
+    .demo-warning {
+      margin: 18px 0;
+      padding: 13px 16px;
+      border: 1px solid #ff3f9b70;
+      border-radius: 10px;
+      color: #ffd6e9;
+      background: #ff3f9b12;
+    }
+
+    .demo-warning strong {
+      color: #ff86bd;
+      font-family: "Orbitron", sans-serif;
+      font-size: .82rem;
+      letter-spacing: .06em;
+    }
+
+    .panel {
+      margin-top: 20px;
+      padding: clamp(18px, 4vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #141927, #10131d);
+      box-shadow: 0 14px 44px #0004;
+    }
+
+    .section-title {
+      display: flex;
       align-items: center;
       gap: 12px;
+      margin: 0 0 17px;
+      font-size: 1.1rem;
+      letter-spacing: .07em;
     }
-    .item + .item, .cart-row + .cart-row {
-      border-top: 1px solid #eee;
-      padding-top: 14px;
-      margin-top: 14px;
+
+    .section-title::before {
+      width: 4px;
+      height: 22px;
+      border-radius: 5px;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      content: "";
     }
-    label { display: block; font-weight: 600; }
+
+    .product {
+      display: grid;
+      grid-template-columns: 58px 1fr auto auto;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 0;
+      border-top: 1px solid #ffffff10;
+    }
+
+    .product-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border: 1px solid #44f5ff45;
+      border-radius: 13px;
+      color: var(--cyan);
+      background: #44f5ff0c;
+      font-size: 1.55rem;
+    }
+
+    .product-name { font-size: 1.15rem; font-weight: 700; }
+    .product-tag { color: var(--muted); font-size: .93rem; }
+    .product-price { color: var(--lime); font-family: "Orbitron", sans-serif; font-size: .9rem; white-space: nowrap; }
+
+    .add-button {
+      width: 43px;
+      height: 43px;
+      padding: 0;
+      border-color: #44f5ff75;
+      color: var(--cyan);
+      background: #44f5ff12;
+      font-size: 1.6rem;
+    }
+
+    .cart-row, .order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 0;
+      border-top: 1px solid #ffffff12;
+    }
+
+    .cart-name { font-weight: 700; }
+    .cart-price { color: var(--lime); }
+    .cart-controls { display: flex; align-items: center; gap: 8px; }
+    .remove-button { padding: 5px 11px; color: #ff9bad; background: #ff557414; }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 18px 0;
+      padding-top: 16px;
+      border-top: 1px dashed #ffffff30;
+      font-family: "Orbitron", sans-serif;
+      font-size: 1rem;
+    }
+
+    .total-value { color: var(--lime); }
+
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      color: #c8cde0;
+      font-weight: 700;
+    }
+
     input {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #bbb;
-      border-radius: 7px;
-      font: inherit;
-      margin: 5px 0 14px;
+      padding: 12px 13px;
+      border: 1px solid #353c53;
+      border-radius: 9px;
+      color: var(--text);
+      background: #0b0e17;
     }
-    .notice { color: #555; font-size: .92rem; }
+
+    input::placeholder { color: #68718a; }
+
+    .pay-note, .status, .empty-state {
+      color: var(--muted);
+      font-size: .98rem;
+    }
+
+    .submit-button {
+      width: 100%;
+      margin-top: 8px;
+      border-color: #c8ff5577;
+      color: #11170a;
+      background: var(--lime);
+      font-family: "Orbitron", sans-serif;
+      letter-spacing: .04em;
+    }
+
+    .submit-button:hover {
+      color: #11170a;
+      background: #dcff8a;
+      box-shadow: 0 0 22px #c8ff5550;
+    }
+
     .hidden { display: none; }
-    .order { border-top: 1px solid #ddd; padding: 14px 0; }
+
+    .admin-status {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .order-row {
+      display: block;
+      line-height: 1.55;
+    }
+
+    .order-row strong { color: var(--cyan); }
+
+    footer {
+      padding: 22px;
+      border-top: 1px solid #ffffff10;
+      color: #727b92;
+      text-align: center;
+    }
+
+    @media (max-width: 580px) {
+      .hero { min-height: 230px; }
+      .hero::after { right: -75px; opacity: .6; }
+      .product { grid-template-columns: 48px 1fr auto; gap: 10px; }
+      .product-icon { width: 44px; height: 44px; }
+      .product-price { grid-column: 2; }
+      .add-button { grid-column: 3; grid-row: 1 / span 2; }
+      .topbar { padding-inline: 14px; }
+      .logo { font-size: .9rem; }
+      .top-actions button { padding: 8px 10px; font-size: .9rem; }
+    }
   </style>
 </head>
+
 <body>
-  <header>
-    <h1>Usushop</h1><p>this is not a real shop.</p>
-    <div class="header-buttons">
-      <button id="cartButton">Cart (0)</button>
-      <button class="admin-button" id="adminButton">Admin</button>
+  <header class="topbar">
+    <a class="logo" href="#">USU<span>SHOP</span></a>
+    <div class="top-actions">
+      <button class="cart-button" id="cartButton">CART [0]</button>
+      <button class="admin-button" id="adminButton">ADMIN</button>
     </div>
   </header>
 
   <main>
-    <section class="card">
-      <h2>Menu</h2>
-      <div class="item">
-        <span>Paper airplane — 10 CZK</span>
-        <button class="add-button" data-item="airplane">+</button>
-      </div>
-      <div class="item">
-        <span>A pen — 45 CZK</span>
-        <button class="add-button" data-item="pen">+</button>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">/// Virtual loot market</div>
+        <h1>Choose your<br><span class="neon">loadout.</span></h1>
+        <p class="subtitle">Select your gear. Place your order. Pay cash on delivery.</p>
       </div>
     </section>
 
-    <section class="card hidden" id="cartPanel">
-      <h2>Your cart</h2>
+    <p class="demo-warning">
+      <strong>DEMO NOTICE //</strong>
+      This is not a real shop. Items and orders are for demo use only.
+    </p>
+
+    <section class="panel">
+      <h2 class="section-title">ITEM SELECT</h2>
+
+      <div class="product">
+        <div class="product-icon" aria-hidden="true">✈</div>
+        <div>
+          <div class="product-name">Paper airplane</div>
+          <div class="product-tag">CLASS: FLIGHT GEAR</div>
+        </div>
+        <div class="product-price">10 CZK</div>
+        <button class="add-button" data-item="airplane" aria-label="Add paper airplane">+</button>
+      </div>
+
+      <div class="product">
+        <div class="product-icon" aria-hidden="true">✎</div>
+        <div>
+          <div class="product-name">A pen</div>
+          <div class="product-tag">CLASS: WRITING GEAR</div>
+        </div>
+        <div class="product-price">45 CZK</div>
+        <button class="add-button" data-item="pen" aria-label="Add a pen">+</button>
+      </div>
+
+      <div class="product">
+        <div class="product-icon" aria-hidden="true">▦</div>
+        <div>
+          <div class="product-name">Random Lego Piece</div>
+          <div class="product-tag">CLASS: MYSTERY LOOT</div>
+        </div>
+        <div class="product-price">5 CZK</div>
+        <button class="add-button" data-item="lego" aria-label="Add random Lego piece">+</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="cartPanel">
+      <h2 class="section-title">YOUR CART</h2>
       <div id="cartItems"></div>
-      <p id="cartTotal">Total: 0 CZK</p>
+      <div class="total-line">
+        <span>TOTAL</span>
+        <span class="total-value" id="cartTotal">0 CZK</span>
+      </div>
 
       <form id="checkoutForm">
-        <label for="customer">Your name</label>
-        <input id="customer" required maxlength="80" placeholder="Name">
+        <label for="customer">PLAYER NAME</label>
+        <input id="customer" required maxlength="80" placeholder="Enter your name">
 
-        <label for="location">Delivery location</label>
-        <input id="location" required maxlength="160"
-               placeholder="Where should the admin meet you?">
+        <label for="location">MEET-UP LOCATION</label>
+        <input id="location" required maxlength="160" placeholder="Where should the admin meet you?">
 
-        <p class="notice">Pay cash when your order is delivered.</p>
-        <button type="submit">Place order</button>
+        <p class="pay-note">PAYMENT MODE: Cash when your order is delivered.</p>
+        <button class="submit-button" type="submit">CONFIRM ORDER</button>
+        <p class="status" id="checkoutMessage" role="status"></p>
       </form>
     </section>
 
-    <section class="card hidden" id="adminPanel">
-      <h2>Orders on this browser</h2>
-      <p class="notice">This list refreshes every 15 seconds.</p>
-      <div id="ordersList"></div>
+    <section class="panel hidden" id="adminPanel">
+      <h2 class="section-title">ADMIN ORDER FEED</h2>
+      <p class="admin-status">Refreshing every 15 seconds.</p>
+      <div id="ordersList">Enter your admin key to load orders.</div>
     </section>
   </main>
 
-  <script>
-    // Demo only: this key is visible in the page source.
-    // It is not suitable for protecting a real admin area.
-    const ADMIN_KEY = "adm1n_ubs";
-    const storageKey = "stalk_tabodi";
+  <footer>USUSHOP // DEMO BUILD</footer>
 
+  <script>
     const products = {
       airplane: { name: "Paper airplane", price: 10 },
-      pen: { name: "A pen", price: 45 }
+      pen: { name: "A pen", price: 45 },
+      lego: { name: "Random Lego Piece", price: 5 }
     };
 
-    const cart = { airplane: 0, pen: 0 };
+    const cart = { airplane: 0, pen: 0, lego: 0 };
+    let adminKey = "";
+
     const cartButton = document.querySelector("#cartButton");
     const cartPanel = document.querySelector("#cartPanel");
     const cartItems = document.querySelector("#cartItems");
     const cartTotal = document.querySelector("#cartTotal");
     const adminPanel = document.querySelector("#adminPanel");
     const ordersList = document.querySelector("#ordersList");
-
-    function getOrders() {
-      try {
-        return JSON.parse(localStorage.getItem(storageKey) || "[]");
-      } catch {
-        return [];
-      }
-    }
+    const checkoutMessage = document.querySelector("#checkoutMessage");
 
     function renderCart() {
       cartItems.replaceChildren();
-      let count = 0;
+
+      let itemCount = 0;
       let total = 0;
 
       for (const [key, quantity] of Object.entries(cart)) {
         if (!quantity) continue;
 
         const product = products[key];
-        count += quantity;
+        itemCount += quantity;
         total += quantity * product.price;
 
         const row = document.createElement("div");
         row.className = "cart-row";
 
-        const description = document.createElement("span");
-        description.textContent =
-          `${product.name} × ${quantity} — ${quantity * product.price} CZK`;
+        const info = document.createElement("div");
+        info.innerHTML =
+          `<div class="cart-name"></div><div class="cart-price"></div>`;
+        info.querySelector(".cart-name").textContent =
+          `${product.name} × ${quantity}`;
+        info.querySelector(".cart-price").textContent =
+          `${quantity * product.price} CZK`;
 
-        const remove = document.createElement("button");
-        remove.className = "remove-button";
-        remove.textContent = "−";
-        remove.setAttribute("aria-label", `Remove one ${product.name}`);
-        remove.addEventListener("click", () => {
+        const controls = document.createElement("div");
+        controls.className = "cart-controls";
+
+        const minus = document.createElement("button");
+        minus.className = "remove-button";
+        minus.textContent = "−";
+        minus.setAttribute("aria-label", `Remove one ${product.name}`);
+        minus.addEventListener("click", () => {
           cart[key] = Math.max(0, cart[key] - 1);
           renderCart();
         });
 
-        row.append(description, remove);
-        cartItems.appendChild(row);
+        controls.append(minus);
+        row.append(info, controls);
+        cartItems.append(row);
       }
 
-      if (count === 0) {
-        cartItems.textContent = "Your cart is empty.";
+      if (itemCount === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-state";
+        empty.textContent = "No items selected. Add something from the menu.";
+        cartItems.append(empty);
       }
 
-      cartButton.textContent = `Cart (${count})`;
-      cartTotal.textContent = `Total: ${total} CZK`;
-    }
-
-    function renderOrders() {
-      const orders = getOrders();
-      ordersList.replaceChildren();
-
-      if (!orders.length) {
-        ordersList.textContent = "No orders yet.";
-        return;
-      }
-
-      orders.slice().reverse().forEach(order => {
-        const entry = document.createElement("div");
-        entry.className = "order";
-        entry.textContent =
-          `${order.name} — ${order.items} — ${order.total} CZK, ` +
-          `cash on delivery. Location: ${order.location} — ${order.time}`;
-        ordersList.appendChild(entry);
-      });
+      cartButton.textContent = `CART [${itemCount}]`;
+      cartTotal.textContent = `${total} CZK`;
     }
 
     document.querySelectorAll(".add-button").forEach(button => {
@@ -211,64 +517,121 @@
     cartButton.addEventListener("click", () => {
       cartPanel.classList.toggle("hidden");
       renderCart();
+      if (!cartPanel.classList.contains("hidden")) {
+        cartPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
 
-    document.querySelector("#checkoutForm").addEventListener("submit", event => {
+    document.querySelector("#checkoutForm").addEventListener("submit", async event => {
       event.preventDefault();
 
-      const quantities = Object.entries(cart).filter(([, quantity]) => quantity > 0);
-      if (!quantities.length) {
-        alert("Add at least one item to your cart.");
+      const items = Object.entries(cart)
+        .filter(([, quantity]) => quantity > 0)
+        .map(([key, quantity]) => ({
+          name: products[key].name,
+          quantity,
+          price: products[key].price
+        }));
+
+      if (!items.length) {
+        checkoutMessage.textContent = "Add an item to your cart first.";
         return;
       }
-
-      const total = quantities.reduce(
-        (sum, [key, quantity]) => sum + products[key].price * quantity,
-        0
-      );
-
-      const items = quantities
-        .map(([key, quantity]) => `${products[key].name} × ${quantity}`)
-        .join(", ");
 
       const order = {
         name: document.querySelector("#customer").value.trim(),
         location: document.querySelector("#location").value.trim(),
         items,
-        total,
-        time: new Date().toLocaleString()
+        total: items.reduce((sum, item) => sum + item.quantity * item.price, 0),
+        payment: "Cash on delivery"
       };
 
-      const orders = getOrders();
-      orders.push(order);
-      localStorage.setItem(storageKey, JSON.stringify(orders));
+      checkoutMessage.textContent = "Sending order…";
 
-      alert("Order placed!");
-      cart.airplane = 0;
-      cart.pen = 0;
-      event.target.reset();
-      renderCart();
-      renderOrders();
+      try {
+        const response = await fetch("/api/orders", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(order)
+        });
+
+        if (!response.ok) throw new Error("Order request failed.");
+
+        Object.keys(cart).forEach(key => cart[key] = 0);
+        event.target.reset();
+        renderCart();
+        checkoutMessage.textContent = "Order received. Demo only—no real purchase.";
+      } catch {
+        checkoutMessage.textContent =
+          "Could not send order. Check that the Node server is running.";
+      }
     });
 
-    document.querySelector("#adminButton").addEventListener("click", () => {
-      const key = prompt("Enter admin key:");
-      if (key !== ADMIN_KEY) {
-        alert("Incorrect key.");
+    async function loadOrders() {
+      if (!adminKey || adminPanel.classList.contains("hidden")) return;
+
+      try {
+        const response = await fetch("/api/orders", {
+          headers: { "X-Admin-Key": adminKey }
+        });
+
+        if (!response.ok) throw new Error("Could not load orders.");
+
+        const orders = await response.json();
+        ordersList.replaceChildren();
+
+        if (!orders.length) {
+          ordersList.textContent = "No orders in the feed yet.";
+          return;
+        }
+
+        for (const order of orders) {
+          const row = document.createElement("div");
+          row.className = "order-row";
+
+          const itemsText = Array.isArray(order.items)
+            ? order.items.map(item => `${item.name} × ${item.quantity}`).join(", ")
+            : "";
+
+          const title = document.createElement("strong");
+          title.textContent = `${order.name} // ${order.total} CZK`;
+
+          const details = document.createElement("div");
+          details.textContent =
+            `${itemsText} | ${order.payment} | Meet-up: ${order.location}`;
+
+          const date = document.createElement("div");
+          date.className = "pay-note";
+          date.textContent = order.created_at
+            ? new Date(order.created_at).toLocaleString()
+            : "";
+
+          row.append(title, details, date);
+          ordersList.append(row);
+        }
+      } catch {
+        ordersList.textContent =
+          "Could not load orders. Check the server and admin key.";
+      }
+    }
+
+    document.querySelector("#adminButton").addEventListener("click", async () => {
+      if (!adminPanel.classList.contains("hidden")) {
+        adminPanel.classList.add("hidden");
+        adminKey = "";
         return;
       }
 
-      adminPanel.classList.toggle("hidden");
-      renderOrders();
+      const enteredKey = prompt("Enter admin key:");
+      if (!enteredKey) return;
+
+      adminKey = enteredKey;
+      adminPanel.classList.remove("hidden");
+      await loadOrders();
+      adminPanel.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    // Refresh the displayed order list every 15 seconds while the admin panel is open.
-    setInterval(() => {
-      if (!adminPanel.classList.contains("hidden")) {
-        renderOrders();
-      }
-    }, 15000);
-
+    setInterval(loadOrders, 15000);
     renderCart();
   </script>
 </body>
