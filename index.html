@@ -276,6 +276,60 @@
     .submit-button:hover { color: #11170a; background: #dcff8a; }
     .hidden { display: none; }
 
+    /* Tracking View Styles */
+    .eta-box {
+      margin: 18px 0;
+      padding: 24px;
+      border: 1px solid #44f5ff55;
+      border-radius: 14px;
+      background: #0b0f1b;
+      text-align: center;
+    }
+
+    .eta-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font: 700 .78rem "Orbitron", sans-serif;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: #44f5ff1a;
+      color: var(--cyan);
+      border: 1px solid #44f5ff50;
+    }
+
+    .eta-badge.delayed {
+      background: #ff3f9b1a;
+      color: #ff86bd;
+      border-color: #ff3f9b60;
+    }
+
+    .eta-badge.finished {
+      background: #c8ff551a;
+      color: var(--lime);
+      border-color: #c8ff5560;
+    }
+
+    .eta-time {
+      margin: 14px 0 6px;
+      font: 800 clamp(1.6rem, 5vw, 2.6rem) "Orbitron", sans-serif;
+      color: var(--lime);
+      text-shadow: 0 0 22px #c8ff5540;
+    }
+
+    .eta-clock {
+      color: var(--cyan);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .order-meta {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #ffffff12;
+      color: #c8cde0;
+    }
+
     .order-row {
       margin-top: 12px;
       padding: 15px;
@@ -322,7 +376,7 @@
 
 <body>
   <header class="topbar">
-    <a class="logo" href="#">USU<span>SHOP</span></a>
+    <a class="logo" href="#" id="logoLink">USU<span>SHOP</span></a>
     <div class="top-actions">
       <button class="cart-button" id="cartButton">CART [0]</button>
       <button class="admin-button" id="adminButton">ADMIN</button>
@@ -330,72 +384,90 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-content">
-        <div class="eyebrow">/// Virtual loot market</div>
-        <h1>Choose your<br><span class="neon">loadout.</span></h1>
-        <p class="subtitle">Select your gear. Place your order. Pay cash on delivery.</p>
-      </div>
-    </section>
-
-    <p class="demo-warning">
-      <strong>DEMO NOTICE //</strong>
-      This is not a real shop. Items and orders are for demo use only.
-    </p>
-
-    <section class="panel">
-      <h2 class="section-title">ITEM SELECT</h2>
-
-      <div class="product">
-        <div class="product-icon" aria-hidden="true">✈</div>
-        <div>
-          <div class="product-name">Paper airplane</div>
-          <div class="product-tag">CLASS: FLIGHT GEAR</div>
+    <div id="shopView">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow">/// Virtual loot market</div>
+          <h1>Choose your<br><span class="neon">loadout.</span></h1>
+          <p class="subtitle">Select your gear. Place your order. Pay cash on delivery.</p>
         </div>
-        <div class="product-price">10 CZK</div>
-        <button class="add-button" data-item="airplane" aria-label="Add paper airplane">+</button>
-      </div>
+      </section>
 
-      <div class="product">
-        <div class="product-icon" aria-hidden="true">✎</div>
-        <div>
-          <div class="product-name">A pen</div>
-          <div class="product-tag">CLASS: WRITING GEAR</div>
+      <p class="demo-warning">
+        <strong>DEMO NOTICE //</strong>
+        This is not a real shop. Items and orders are for demo use only.
+      </p>
+
+      <section class="panel">
+        <h2 class="section-title">ITEM SELECT</h2>
+
+        <div class="product">
+          <div class="product-icon" aria-hidden="true">✈</div>
+          <div>
+            <div class="product-name">Paper airplane</div>
+            <div class="product-tag">CLASS: FLIGHT GEAR</div>
+          </div>
+          <div class="product-price">10 CZK</div>
+          <button class="add-button" data-item="airplane" aria-label="Add paper airplane">+</button>
         </div>
-        <div class="product-price">45 CZK</div>
-        <button class="add-button" data-item="pen" aria-label="Add a pen">+</button>
-      </div>
 
-      <div class="product">
-        <div class="product-icon" aria-hidden="true">▦</div>
-        <div>
-          <div class="product-name">Random Lego Piece</div>
-          <div class="product-tag">CLASS: MYSTERY LOOT</div>
+        <div class="product">
+          <div class="product-icon" aria-hidden="true">✎</div>
+          <div>
+            <div class="product-name">A pen</div>
+            <div class="product-tag">CLASS: WRITING GEAR</div>
+          </div>
+          <div class="product-price">45 CZK</div>
+          <button class="add-button" data-item="pen" aria-label="Add a pen">+</button>
         </div>
-        <div class="product-price">5 CZK</div>
-        <button class="add-button" data-item="lego" aria-label="Add random Lego piece">+</button>
+
+        <div class="product">
+          <div class="product-icon" aria-hidden="true">▦</div>
+          <div>
+            <div class="product-name">Random Lego Piece</div>
+            <div class="product-tag">CLASS: MYSTERY LOOT</div>
+          </div>
+          <div class="product-price">5 CZK</div>
+          <button class="add-button" data-item="lego" aria-label="Add random Lego piece">+</button>
+        </div>
+      </section>
+
+      <section class="panel hidden" id="cartPanel">
+        <h2 class="section-title">YOUR CART</h2>
+        <div id="cartItems"></div>
+        <div class="total-line">
+          <span>TOTAL</span>
+          <span class="total-value" id="cartTotal">0 CZK</span>
+        </div>
+
+        <form id="checkoutForm">
+          <label for="customer">PLAYER NAME</label>
+          <input id="customer" required maxlength="80" placeholder="Enter your name">
+
+          <label for="location">MEET-UP LOCATION</label>
+          <input id="location" required maxlength="160" placeholder="Where should the admin meet you?">
+
+          <p class="pay-note">PAYMENT MODE: Cash when your order is delivered.</p>
+          <button class="submit-button" type="submit">CONFIRM ORDER</button>
+          <p class="status" id="checkoutMessage" role="status"></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- Order Tracking View -->
+    <section class="panel hidden" id="trackingPanel">
+      <h2 class="section-title">ORDER CONFIRMED // LIVE ETA</h2>
+      <p class="pay-note">Keep this page open. It updates automatically when the admin sets your arrival time.</p>
+
+      <div class="eta-box">
+        <span class="eta-badge" id="trackStatus">STATUS: COMING</span>
+        <div class="eta-time" id="trackEtaMain">Waiting for admin to set time…</div>
+        <div class="eta-clock" id="trackEtaClock"></div>
       </div>
-    </section>
 
-    <section class="panel hidden" id="cartPanel">
-      <h2 class="section-title">YOUR CART</h2>
-      <div id="cartItems"></div>
-      <div class="total-line">
-        <span>TOTAL</span>
-        <span class="total-value" id="cartTotal">0 CZK</span>
-      </div>
+      <div class="order-meta" id="trackDetails"></div>
 
-      <form id="checkoutForm">
-        <label for="customer">PLAYER NAME</label>
-        <input id="customer" required maxlength="80" placeholder="Enter your name">
-
-        <label for="location">MEET-UP LOCATION</label>
-        <input id="location" required maxlength="160" placeholder="Where should the admin meet you?">
-
-        <p class="pay-note">PAYMENT MODE: Cash when your order is delivered.</p>
-        <button class="submit-button" type="submit">CONFIRM ORDER</button>
-        <p class="status" id="checkoutMessage" role="status"></p>
-      </form>
+      <button type="button" id="newOrderButton" style="margin-top: 20px;">← PLACE ANOTHER ORDER</button>
     </section>
 
     <section class="panel hidden" id="adminPanel">
@@ -416,6 +488,15 @@
 
     const cart = { airplane: 0, pen: 0, lego: 0 };
     let adminKey = "";
+    let activeOrderId = localStorage.getItem("usushop_order_id") || null;
+    let activeOrderData = null;
+
+    const shopView = document.querySelector("#shopView");
+    const trackingPanel = document.querySelector("#trackingPanel");
+    const trackStatus = document.querySelector("#trackStatus");
+    const trackEtaMain = document.querySelector("#trackEtaMain");
+    const trackEtaClock = document.querySelector("#trackEtaClock");
+    const trackDetails = document.querySelector("#trackDetails");
 
     const cartButton = document.querySelector("#cartButton");
     const cartPanel = document.querySelector("#cartPanel");
@@ -424,6 +505,103 @@
     const adminPanel = document.querySelector("#adminPanel");
     const ordersList = document.querySelector("#ordersList");
     const checkoutMessage = document.querySelector("#checkoutMessage");
+
+    function showShopView() {
+      shopView.classList.remove("hidden");
+      cartButton.classList.remove("hidden");
+      trackingPanel.classList.add("hidden");
+    }
+
+    function showTrackingView(order) {
+      activeOrderId = order.id;
+      activeOrderData = order;
+      localStorage.setItem("usushop_order_id", order.id);
+
+      shopView.classList.add("hidden");
+      cartButton.classList.add("hidden");
+      trackingPanel.classList.remove("hidden");
+      renderTracking(order);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderTracking(order) {
+      if (!order) return;
+
+      const status = order.status || "coming";
+      trackStatus.textContent = `STATUS: ${status.toUpperCase()}`;
+      trackStatus.className = `eta-badge ${status}`;
+
+      if (status === "finished") {
+        trackEtaMain.textContent = "ORDER DELIVERED";
+        trackEtaClock.textContent = "Meet-up completed.";
+      } else if (!order.etaAt) {
+        trackEtaMain.textContent = "Waiting for admin to set time…";
+        trackEtaClock.textContent = "Your order is in the queue.";
+      } else {
+        const remaining = Math.max(0, Math.ceil((order.etaAt - Date.now()) / 60000));
+        const arrivalTime = new Date(order.etaAt).toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        trackEtaMain.textContent =
+          remaining === 0 ? "ARRIVING NOW" : `IN ABOUT ${remaining} MIN`;
+        trackEtaClock.textContent = `Estimated arrival time: ${arrivalTime}`;
+      }
+
+      const itemsList = Array.isArray(order.items)
+        ? order.items.map(i => `${i.name} × ${i.quantity}`).join(", ")
+        : "";
+
+      trackDetails.innerHTML = "";
+      const p1 = document.createElement("div");
+      p1.innerHTML = `<strong>Player:</strong> ${escapeHtml(order.name)} &nbsp;|&nbsp; <strong>Total:</strong> ${order.total} CZK (Cash)`;
+      const p2 = document.createElement("div");
+      p2.innerHTML = `<strong>Meet-up:</strong> ${escapeHtml(order.location)}`;
+      const p3 = document.createElement("div");
+      p3.innerHTML = `<strong>Items:</strong> ${escapeHtml(itemsList)}`;
+      trackDetails.append(p1, p2, p3);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    async function pollActiveOrder() {
+      if (!activeOrderId || trackingPanel.classList.contains("hidden")) return;
+
+      try {
+        const response = await fetch(`/api/orders/${encodeURIComponent(activeOrderId)}`);
+        if (response.status === 404) {
+          // Server restarted (in-memory store cleared)
+          localStorage.removeItem("usushop_order_id");
+          activeOrderId = null;
+          trackEtaMain.textContent = "Order session expired";
+          trackEtaClock.textContent = "The server restarted. Please place a new order.";
+          return;
+        }
+        if (!response.ok) return;
+
+        activeOrderData = await response.json();
+        renderTracking(activeOrderData);
+      } catch {
+        // Ignore temporary network errors during polling
+      }
+    }
+
+    document.querySelector("#newOrderButton").addEventListener("click", () => {
+      localStorage.removeItem("usushop_order_id");
+      activeOrderId = null;
+      activeOrderData = null;
+      showShopView();
+    });
+
+    document.querySelector("#logoLink").addEventListener("click", e => {
+      e.preventDefault();
+      if (!activeOrderId) showShopView();
+    });
 
     function renderCart() {
       cartItems.replaceChildren();
@@ -510,7 +688,7 @@
         return;
       }
 
-      const order = {
+      const orderPayload = {
         name: document.querySelector("#customer").value.trim(),
         location: document.querySelector("#location").value.trim(),
         items,
@@ -524,16 +702,21 @@
         const response = await fetch("/api/orders", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(order)
+          body: JSON.stringify(orderPayload)
         });
 
         if (!response.ok) throw new Error("Order request failed.");
 
+        const result = await response.json();
+
         Object.keys(cart).forEach(key => cart[key] = 0);
         event.target.reset();
+        checkoutMessage.textContent = "";
+        cartPanel.classList.add("hidden");
         renderCart();
-        checkoutMessage.textContent =
-          "Order received. Demo only—no real purchase.";
+
+        // Switch to the live ETA tracking page
+        showTrackingView(result.order);
       } catch {
         checkoutMessage.textContent =
           "Could not send order. Check that the Node server is running.";
@@ -585,6 +768,7 @@
         }, 1200);
 
         await loadOrders();
+        await pollActiveOrder();
       } catch {
         saveButton.disabled = false;
         saveButton.textContent = "SAVE";
@@ -695,7 +879,16 @@
       adminPanel.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
+    // Restore tracking view if the user refreshes the page after ordering
+    if (activeOrderId) {
+      shopView.classList.add("hidden");
+      cartButton.classList.add("hidden");
+      trackingPanel.classList.remove("hidden");
+      pollActiveOrder();
+    }
+
     setInterval(loadOrders, 15000);
+    setInterval(pollActiveOrder, 5000);
     renderCart();
   </script>
 </body>
