@@ -149,7 +149,13 @@ const server = http.createServer(async (req, res) => {
       }
 
       const data = await readJson(req);
-      const allowedStatuses = ["coming", "delayed", "finished"];
+      const allowedStatuses = [
+        "coming",
+        "repairing",
+        "repairing others",
+        "delayed",
+        "finished"
+      ];
 
       if (!allowedStatuses.includes(data.status)) {
         return sendJson(res, 400, { error: "Invalid status." });
