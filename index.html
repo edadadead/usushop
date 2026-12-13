@@ -12,15 +12,12 @@
     :root {
       --bg: #090b12;
       --panel: #111522;
-      --panel-2: #171c2b;
       --line: #292f43;
       --text: #f3f5ff;
       --muted: #939bb4;
       --cyan: #44f5ff;
       --pink: #ff3f9b;
       --lime: #c8ff55;
-      --danger: #ff5574;
-      --glow: 0 0 24px #44f5ff30;
     }
 
     * { box-sizing: border-box; }
@@ -33,8 +30,7 @@
         radial-gradient(ellipse at 16% 0%, #20326750, transparent 36rem),
         radial-gradient(ellipse at 90% 24%, #48174342, transparent 31rem),
         linear-gradient(180deg, #0a0c14, #080a10 75%);
-      font-family: "Rajdhani", system-ui, sans-serif;
-      font-size: 18px;
+      font: 18px/1.5 "Rajdhani", system-ui, sans-serif;
     }
 
     body::before {
@@ -50,7 +46,7 @@
       pointer-events: none;
     }
 
-    button, input { font: inherit; }
+    button, input, select { font: inherit; }
 
     button {
       border: 1px solid #ffffff1a;
@@ -65,11 +61,11 @@
 
     button:hover {
       border-color: var(--cyan);
-      box-shadow: var(--glow);
+      box-shadow: 0 0 20px #44f5ff30;
       transform: translateY(-2px);
     }
 
-    button:focus-visible, input:focus-visible {
+    button:focus-visible, input:focus-visible, select:focus-visible {
       outline: 2px solid var(--cyan);
       outline-offset: 3px;
     }
@@ -90,15 +86,12 @@
 
     .logo {
       color: var(--text);
-      font-family: "Orbitron", sans-serif;
-      font-size: 1.12rem;
-      font-weight: 800;
+      font: 800 1.12rem "Orbitron", sans-serif;
       letter-spacing: .12em;
       text-decoration: none;
     }
 
     .logo span { color: var(--cyan); }
-
     .top-actions { display: flex; gap: 9px; }
 
     .cart-button {
@@ -109,10 +102,7 @@
 
     .admin-button { color: #ff9ed0; }
 
-    main {
-      width: min(1020px, 92%);
-      margin: 36px auto 80px;
-    }
+    main { width: min(1020px, 92%); margin: 36px auto 80px; }
 
     .hero {
       position: relative;
@@ -123,9 +113,8 @@
       padding: clamp(26px, 6vw, 58px);
       border: 1px solid #44f5ff4a;
       border-radius: 20px;
-      background:
-        linear-gradient(110deg, #11182b 0%, #10131eeb 58%, #25102aaf 100%);
-      box-shadow: var(--glow);
+      background: linear-gradient(110deg, #11182b, #10131eeb 58%, #25102aaf);
+      box-shadow: 0 0 24px #44f5ff30;
     }
 
     .hero::after {
@@ -136,39 +125,23 @@
       height: 170px;
       border: 1px solid #44f5ff77;
       border-radius: 50%;
-      box-shadow:
-        0 0 0 20px #44f5ff09,
-        0 0 0 42px #44f5ff07,
-        inset 0 0 40px #44f5ff16,
-        0 0 55px #44f5ff26;
+      box-shadow: 0 0 0 20px #44f5ff09, 0 0 0 42px #44f5ff07,
+        inset 0 0 40px #44f5ff16, 0 0 55px #44f5ff26;
       content: "";
       transform: translateY(-50%);
     }
 
     .hero-content { position: relative; z-index: 1; max-width: 620px; }
-
     .eyebrow {
       color: var(--lime);
-      font-family: "Orbitron", sans-serif;
-      font-size: .75rem;
+      font: .75rem "Orbitron", sans-serif;
       letter-spacing: .19em;
       text-transform: uppercase;
     }
 
-    h1, h2, h3 {
-      font-family: "Orbitron", sans-serif;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 12px 0;
-      font-size: clamp(2rem, 7vw, 4.25rem);
-      line-height: 1.02;
-      letter-spacing: -.04em;
-    }
-
+    h1, h2 { font-family: "Orbitron", sans-serif; text-transform: uppercase; }
+    h1 { margin: 12px 0; font-size: clamp(2rem, 7vw, 4.25rem); line-height: 1.02; }
     h1 .neon { color: var(--cyan); text-shadow: 0 0 26px #44f5ff57; }
-
     .subtitle { margin: 0; color: #b5bdd2; font-size: 1.2rem; }
 
     .demo-warning {
@@ -182,9 +155,7 @@
 
     .demo-warning strong {
       color: #ff86bd;
-      font-family: "Orbitron", sans-serif;
-      font-size: .82rem;
-      letter-spacing: .06em;
+      font: .82rem "Orbitron", sans-serif;
     }
 
     .panel {
@@ -237,7 +208,7 @@
 
     .product-name { font-size: 1.15rem; font-weight: 700; }
     .product-tag { color: var(--muted); font-size: .93rem; }
-    .product-price { color: var(--lime); font-family: "Orbitron", sans-serif; font-size: .9rem; white-space: nowrap; }
+    .product-price { color: var(--lime); font: .9rem "Orbitron", sans-serif; white-space: nowrap; }
 
     .add-button {
       width: 43px;
@@ -250,16 +221,19 @@
     }
 
     .cart-row, .order-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
       padding: 13px 0;
       border-top: 1px solid #ffffff12;
     }
 
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
     .cart-name { font-weight: 700; }
-    .cart-price { color: var(--lime); }
+    .cart-price, .total-value { color: var(--lime); }
     .cart-controls { display: flex; align-items: center; gap: 8px; }
     .remove-button { padding: 5px 11px; color: #ff9bad; background: #ff557414; }
 
@@ -269,22 +243,14 @@
       margin: 18px 0;
       padding-top: 16px;
       border-top: 1px dashed #ffffff30;
-      font-family: "Orbitron", sans-serif;
-      font-size: 1rem;
+      font: 1rem "Orbitron", sans-serif;
     }
 
-    .total-value { color: var(--lime); }
+    label { display: block; margin: 12px 0 5px; color: #c8cde0; font-weight: 700; }
 
-    label {
-      display: block;
-      margin: 12px 0 5px;
-      color: #c8cde0;
-      font-weight: 700;
-    }
-
-    input {
+    input, select {
       width: 100%;
-      padding: 12px 13px;
+      padding: 11px 12px;
       border: 1px solid #353c53;
       border-radius: 9px;
       color: var(--text);
@@ -293,7 +259,7 @@
 
     input::placeholder { color: #68718a; }
 
-    .pay-note, .status, .empty-state {
+    .pay-note, .status, .empty-state, .admin-status {
       color: var(--muted);
       font-size: .98rem;
     }
@@ -304,30 +270,32 @@
       border-color: #c8ff5577;
       color: #11170a;
       background: var(--lime);
-      font-family: "Orbitron", sans-serif;
-      letter-spacing: .04em;
+      font: .95rem "Orbitron", sans-serif;
     }
 
-    .submit-button:hover {
-      color: #11170a;
-      background: #dcff8a;
-      box-shadow: 0 0 22px #c8ff5550;
-    }
-
+    .submit-button:hover { color: #11170a; background: #dcff8a; }
     .hidden { display: none; }
 
-    .admin-status {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: .95rem;
-    }
-
     .order-row {
-      display: block;
-      line-height: 1.55;
+      margin-top: 12px;
+      padding: 15px;
+      border: 1px solid #ffffff15;
+      border-radius: 12px;
+      background: #0d111c;
     }
 
-    .order-row strong { color: var(--cyan); }
+    .order-summary { margin-bottom: 10px; }
+    .order-summary strong { color: var(--cyan); }
+
+    .order-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      align-items: end;
+      gap: 10px;
+    }
+
+    .order-controls label { margin: 0; font-size: .9rem; }
+    .order-controls button { white-space: nowrap; }
 
     footer {
       padding: 22px;
@@ -346,6 +314,8 @@
       .topbar { padding-inline: 14px; }
       .logo { font-size: .9rem; }
       .top-actions button { padding: 8px 10px; font-size: .9rem; }
+      .order-controls { grid-template-columns: 1fr 1fr; }
+      .order-controls button { grid-column: 1 / -1; }
     }
   </style>
 </head>
@@ -445,7 +415,7 @@
     };
 
     const cart = { airplane: 0, pen: 0, lego: 0 };
-    let adminKey = "adm1n_ubs";
+    let adminKey = "";
 
     const cartButton = document.querySelector("#cartButton");
     const cartPanel = document.querySelector("#cartPanel");
@@ -472,26 +442,28 @@
         row.className = "cart-row";
 
         const info = document.createElement("div");
-        info.innerHTML =
-          `<div class="cart-name"></div><div class="cart-price"></div>`;
-        info.querySelector(".cart-name").textContent =
-          `${product.name} × ${quantity}`;
-        info.querySelector(".cart-price").textContent =
-          `${quantity * product.price} CZK`;
+        const name = document.createElement("div");
+        const price = document.createElement("div");
+
+        name.className = "cart-name";
+        name.textContent = `${product.name} × ${quantity}`;
+        price.className = "cart-price";
+        price.textContent = `${quantity * product.price} CZK`;
+        info.append(name, price);
 
         const controls = document.createElement("div");
         controls.className = "cart-controls";
 
-        const minus = document.createElement("button");
-        minus.className = "remove-button";
-        minus.textContent = "−";
-        minus.setAttribute("aria-label", `Remove one ${product.name}`);
-        minus.addEventListener("click", () => {
+        const remove = document.createElement("button");
+        remove.className = "remove-button";
+        remove.textContent = "−";
+        remove.setAttribute("aria-label", `Remove one ${product.name}`);
+        remove.addEventListener("click", () => {
           cart[key] = Math.max(0, cart[key] - 1);
           renderCart();
         });
 
-        controls.append(minus);
+        controls.append(remove);
         row.append(info, controls);
         cartItems.append(row);
       }
@@ -560,12 +532,65 @@
         Object.keys(cart).forEach(key => cart[key] = 0);
         event.target.reset();
         renderCart();
-        checkoutMessage.textContent = "Order received. Demo only—no real purchase.";
+        checkoutMessage.textContent =
+          "Order received. Demo only—no real purchase.";
       } catch {
         checkoutMessage.textContent =
           "Could not send order. Check that the Node server is running.";
       }
     });
+
+    function formatEta(etaAt) {
+      if (!etaAt) return "ETA not set";
+      const remaining = Math.max(0, Math.ceil((etaAt - Date.now()) / 60000));
+      return remaining === 0 ? "ETA: due now" : `ETA: about ${remaining} min`;
+    }
+
+    async function updateOrder(order, statusSelect, etaInput, saveButton) {
+      const rawEta = etaInput.value.trim();
+      const etaMinutes = rawEta === "" ? null : Number(rawEta);
+
+      if (
+        etaMinutes !== null &&
+        (!Number.isInteger(etaMinutes) || etaMinutes < 1 || etaMinutes > 240)
+      ) {
+        alert("Enter an ETA from 1 to 240 minutes, or leave it blank.");
+        return;
+      }
+
+      saveButton.disabled = true;
+      saveButton.textContent = "Saving…";
+
+      try {
+        const response = await fetch(
+          `/api/orders/${encodeURIComponent(order.id)}`,
+          {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Admin-Key": adminKey
+            },
+            body: JSON.stringify({
+              status: statusSelect.value,
+              etaMinutes
+            })
+          }
+        );
+
+        if (!response.ok) throw new Error("Update failed.");
+
+        saveButton.textContent = "Saved!";
+        setTimeout(() => {
+          if (saveButton.isConnected) saveButton.textContent = "SAVE";
+        }, 1200);
+
+        await loadOrders();
+      } catch {
+        saveButton.disabled = false;
+        saveButton.textContent = "SAVE";
+        alert("Could not update order. Check the server and admin key.");
+      }
+    }
 
     async function loadOrders() {
       if (!adminKey || adminPanel.classList.contains("hidden")) return;
@@ -589,24 +614,63 @@
           const row = document.createElement("div");
           row.className = "order-row";
 
+          const summary = document.createElement("div");
+          summary.className = "order-summary";
+
+          const title = document.createElement("strong");
+          title.textContent = `${order.name} — ${order.total} CZK`;
+
+          const details = document.createElement("div");
           const itemsText = Array.isArray(order.items)
             ? order.items.map(item => `${item.name} × ${item.quantity}`).join(", ")
             : "";
-
-          const title = document.createElement("strong");
-          title.textContent = `${order.name} // ${order.total} CZK`;
-
-          const details = document.createElement("div");
           details.textContent =
             `${itemsText} | ${order.payment} | Meet-up: ${order.location}`;
 
-          const date = document.createElement("div");
-          date.className = "pay-note";
-          date.textContent = order.created_at
-            ? new Date(order.created_at).toLocaleString()
-            : "";
+          const current = document.createElement("div");
+          current.className = "pay-note";
+          current.textContent =
+            `Status: ${order.status || "coming"} — ${formatEta(order.etaAt)}`;
 
-          row.append(title, details, date);
+          summary.append(title, details, current);
+
+          const controls = document.createElement("div");
+          controls.className = "order-controls";
+
+          const statusLabel = document.createElement("label");
+          statusLabel.textContent = "STATUS";
+
+          const statusSelect = document.createElement("select");
+          for (const value of ["coming", "delayed", "finished"]) {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value[0].toUpperCase() + value.slice(1);
+            statusSelect.append(option);
+          }
+          statusSelect.value = order.status || "coming";
+          statusLabel.append(statusSelect);
+
+          const etaLabel = document.createElement("label");
+          etaLabel.textContent = "ETA MINUTES";
+
+          const etaInput = document.createElement("input");
+          etaInput.type = "number";
+          etaInput.min = "1";
+          etaInput.max = "240";
+          etaInput.placeholder = "e.g. 15";
+          if (order.etaAt && order.etaAt > Date.now()) {
+            etaInput.value = Math.ceil((order.etaAt - Date.now()) / 60000);
+          }
+          etaLabel.append(etaInput);
+
+          const saveButton = document.createElement("button");
+          saveButton.textContent = "SAVE";
+          saveButton.addEventListener("click", () => {
+            updateOrder(order, statusSelect, etaInput, saveButton);
+          });
+
+          controls.append(statusLabel, etaLabel, saveButton);
+          row.append(summary, controls);
           ordersList.append(row);
         }
       } catch {
