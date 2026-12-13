@@ -298,6 +298,13 @@
       border: 1px solid #44f5ff50;
     }
 
+    .eta-badge.repairing,
+    .eta-badge.repairing-others {
+      background: #ffb84d1a;
+      color: #ffca7a;
+      border-color: #ffb84d60;
+    }
+
     .eta-badge.delayed {
       background: #ff3f9b1a;
       color: #ff86bd;
@@ -529,14 +536,22 @@
 
       const status = order.status || "coming";
       trackStatus.textContent = `STATUS: ${status.toUpperCase()}`;
-      trackStatus.className = `eta-badge ${status}`;
+      trackStatus.className = `eta-badge ${status.replace(/\s+/g, "-")}`;
 
       if (status === "finished") {
         trackEtaMain.textContent = "ORDER DELIVERED";
         trackEtaClock.textContent = "Meet-up completed.";
       } else if (!order.etaAt) {
-        trackEtaMain.textContent = "Waiting for admin to set time…";
-        trackEtaClock.textContent = "Your order is in the queue.";
+        if (status === "repairing") {
+          trackEtaMain.textContent = "Repairing your gear…";
+          trackEtaClock.textContent = "Waiting for admin to set completion time.";
+        } else if (status === "repairing others") {
+          trackEtaMain.textContent = "Repairing other orders first…";
+          trackEtaClock.textContent = "You're in the repair queue.";
+        } else {
+          trackEtaMain.textContent = "Waiting for admin to set time…";
+          trackEtaClock.textContent = "Your order is in the queue.";
+        }
       } else {
         const remaining = Math.max(0, Math.ceil((order.etaAt - Date.now()) / 60000));
         const arrivalTime = new Date(order.etaAt).toLocaleTimeString([], {
@@ -575,7 +590,6 @@
       try {
         const response = await fetch(`/api/orders/${encodeURIComponent(activeOrderId)}`);
         if (response.status === 404) {
-          // Server restarted (in-memory store cleared)
           localStorage.removeItem("usushop_order_id");
           activeOrderId = null;
           trackEtaMain.textContent = "Order session expired";
@@ -715,7 +729,6 @@
         cartPanel.classList.add("hidden");
         renderCart();
 
-        // Switch to the live ETA tracking page
         showTrackingView(result.order);
       } catch {
         checkoutMessage.textContent =
@@ -825,7 +838,13 @@
           statusLabel.textContent = "STATUS";
 
           const statusSelect = document.createElement("select");
-          for (const value of ["coming", "delayed", "finished"]) {
+          for (const value of [
+            "coming",
+            "repairing",
+            "repairing others",
+            "delayed",
+            "finished"
+          ]) {
             const option = document.createElement("option");
             option.value = value;
             option.textContent = value[0].toUpperCase() + value.slice(1);
@@ -879,7 +898,6 @@
       adminPanel.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    // Restore tracking view if the user refreshes the page after ordering
     if (activeOrderId) {
       shopView.classList.add("hidden");
       cartButton.classList.add("hidden");
